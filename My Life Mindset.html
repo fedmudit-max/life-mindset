@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Life Mindset</title>
+<meta name="claude:search" content="A personal life mindset journal. You write what you want, what you don’t want, how you should look and be, how you are actually acting, what you need to do, and how to carry yourself in your room, at work, at parties and when visiting outside. Lists save in your browser. Looks like a calm self-reflection planner or vision board.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ee;--surface:#fbfcfb;--ink:#1d2a2e;--mute:#5d6b6f;--line:#d3dad6;--accent:#1f6f78;--accent-ink:#fff;--no:#8a3f5c;--real:#a8661a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#172023;--surface:#1f2b2f;--ink:#e6edee;--mute:#9aaaae;--line:#32434a;--accent:#5fb7c1;--accent-ink:#10191b;--no:#e08aa9;--real:#e3a45c}}
+:root[data-theme="dark"]{--bg:#172023;--surface:#1f2b2f;--ink:#e6edee;--mute:#9aaaae;--line:#32434a;--accent:#5fb7c1;--accent-ink:#10191b;--no:#e08aa9;--real:#e3a45c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:22px 14px 110px}
+h1{font:700 clamp(30px,6vw,46px)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:52ch}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:500 15px "DM Sans",sans-serif;min-height:58px;padding:8px 4px;cursor:pointer;border-top:3px solid transparent;margin-top:-1px}
+nav button[aria-selected="true"]{color:var(--ink);border-top-color:var(--accent)}
+#view{margin-top:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:10px;padding:18px}
+.card h2{font:700 21px/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 2px}
+.card .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+li span{flex:1;overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;color:var(--mute)}
+li input[type=checkbox]{width:24px;height:24px;margin-top:0;flex:none;accent-color:var(--accent)}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:24px;line-height:1;padding:8px 12px;margin:-8px -8px -8px 0;border-radius:8px}
+.x:hover{color:var(--no)}
+.empty{color:var(--mute);font-style:italic;padding:8px 0;border-top:1px solid var(--line)}
+form.add{display:flex;gap:8px;margin-top:12px}
+form.add input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 12px;font-size:16px}
+form.add button{font:500 15px "DM Sans",sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:0 20px;min-height:48px;cursor:pointer}
+.ref{--c:var(--mute);background:transparent;border-style:dashed}
+.foot{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+@media print{nav,form.add,.x,.foot button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>My life mindset</h1>
+<p class="sub">Write the person you’re becoming, check it against how you’re really acting, then decide what to do next. Everything saves on this device.</p>
+<nav id="tabs" role="tablist"></nav>
+<div id="view" class="grid"></div>
+<div class="foot"><span id="note">Saved in this browser only.</span><button id="reset" type="button">Clear everything</button></div>
+</main>
+<script>
+var TABS=[
+ {n:"Vision",l:[
+  {k:"want",t:"What I want",h:"Goals, feelings and a life you’d be proud of.",c:"--accent"},
+  {k:"dont",t:"What I don’t want",h:"Habits, people, moods and outcomes to stay away from.",c:"--no"},
+  {k:"vNeed",t:"What I need to do",h:"The steps that move me toward what I want. Tick them off.",c:"--accent",chk:1},
+  {k:"vDoing",t:"What I am doing",h:"What I’m actually doing right now, honestly.",c:"--real"}]},
+ {n:"Who I am",l:[
+  {k:"look",t:"How I should look",h:"Grooming, clothes, posture, energy.",c:"--accent"},
+  {k:"be",t:"How I am supposed to be",h:"Character, values and the way I treat people.",c:"--accent"}]},
+ {n:"Mindset",l:[
+  {k:"room",t:"How I should be at my room",h:"Rest, routine, privacy, how I treat my space.",c:"--accent"},
+  {k:"work",t:"How I should be at work",h:"Focus, attitude, how I speak and show up.",c:"--accent"},
+  {k:"partyBe",t:"How I should be at a party",h:"Behaviour, conversation, limits.",c:"--accent"},
+  {k:"partyLook",t:"How I should look at a party",h:"Outfit, grooming, presence.",c:"--accent"},
+  {k:"outside",t:"How I should be when visiting outside",h:"Manners and mindset when I’m a guest or travelling.",c:"--accent"}]}
+];
+var KEY="lifeMindset.v1",S={},cur=0;
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||{}}catch(e){S={}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));note("Saved in this browser only.")}catch(e){note("Couldn’t save here. Your changes last until you close the page.")}}
+function note(t){document.getElementById("note").textContent=t}
+function list(k){return S[k]||(S[k]=[])}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function card(L,ro){
+  var c=el("section","card"+(ro?" ref":""));c.style.setProperty("--c","var("+L.c+")");
+  c.appendChild(el("h2","",ro?"Reminder: "+L.t.toLowerCase():L.t));
+  if(!ro)c.appendChild(el("p","hint",L.h));
+  var ul=el("ul"),a=list(L.k);
+  if(!a.length)ul.appendChild(el("div","empty",ro?"Nothing written yet. Add it under Who I am.":"Nothing here yet. Add your first line below."));
+  a.forEach(function(it,i){
+    var li=el("li",it.d?"done":"");
+    if(L.chk&&!ro){var cb=el("input");cb.type="checkbox";cb.checked=!!it.d;cb.setAttribute("aria-label","Done");
+      cb.onchange=function(){it.d=cb.checked;save();render()};li.appendChild(cb)}
+    li.appendChild(el("span","",it.t));
+    if(!ro){var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Remove "+it.t);
+      x.onclick=function(){a.splice(i,1);save();render()};li.appendChild(x)}
+    ul.appendChild(li)});
+  c.appendChild(ul);
+  if(!ro){var f=el("form","add"),inp=el("input");inp.placeholder="Write a line…";inp.setAttribute("aria-label","Add to "+L.t);
+    var b=el("button","","Add");b.type="submit";f.appendChild(inp);f.appendChild(b);
+    f.onsubmit=function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;a.push({t:v});save();render(inp.getAttribute("aria-label"))};
+    c.appendChild(f)}
+  return c}
+function find(k){for(var i=0;i<TABS.length;i++)for(var j=0;j<TABS[i].l.length;j++)if(TABS[i].l[j].k===k)return TABS[i].l[j]}
+function render(focusLabel){
+  var tabs=document.getElementById("tabs");tabs.textContent="";
+  TABS.forEach(function(t,i){var b=el("button","",t.n);b.type="button";b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",i===cur);b.onclick=function(){cur=i;render()};tabs.appendChild(b)});
+  var v=document.getElementById("view");v.textContent="";
+  var T=TABS[cur];T.l.forEach(function(L){v.appendChild(card(L))});
+  if(T.ref)v.appendChild(card(find(T.ref),true));
+  if(focusLabel){var q=v.querySelector('input[aria-label="'+focusLabel.replace(/"/g,'\\"')+'"]');if(q)q.focus()}}
+document.getElementById("reset").onclick=function(){
+  var b=this;if(b.dataset.sure){S={};save();b.textContent="Clear everything";delete b.dataset.sure;render()}
+  else{b.dataset.sure=1;b.textContent="Tap again to confirm";setTimeout(function(){b.textContent="Clear everything";delete b.dataset.sure},3000)}};
+load();render();
+</script>
+</body>
+</html>
