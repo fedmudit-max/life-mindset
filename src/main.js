@@ -110,15 +110,11 @@ function renderCard(def) {
   card.dataset.key = def.key;
   card.style.setProperty("--c", `var(${def.color})`);
   card.append(el("h2", "", def.title));
-  card.append(el("p", "hint", def.hint));
 
   const list = el("ul");
-  const rows = items(def.key).filter((item) => item && typeof item.t === "string");
-  if (!rows.length) {
-    list.append(el("div", "empty", "Nothing here yet. Add your first line below."));
-  } else {
-    rows.forEach((item) => list.append(renderItem(def, item)));
-  }
+  items(def.key)
+    .filter((item) => item && typeof item.t === "string")
+    .forEach((item) => list.append(renderItem(def, item)));
   card.append(list);
 
   const form = el("form", "add");
@@ -202,9 +198,7 @@ view.addEventListener("submit", (event) => {
   rows.push({ t: value });
   save();
 
-  const list = form.parentElement.querySelector("ul");
-  list.querySelector(".empty")?.remove();
-  list.append(renderItem(def, rows[rows.length - 1]));
+  form.parentElement.querySelector("ul").append(renderItem(def, rows[rows.length - 1]));
   input.value = "";
   input.focus();
 });
@@ -220,9 +214,6 @@ view.addEventListener("click", (event) => {
   rows.splice(index, 1);
   save();
   li.remove();
-  if (!rows.length) {
-    card.querySelector("ul").append(el("div", "empty", "Nothing here yet. Add your first line below."));
-  }
 });
 
 view.addEventListener("change", (event) => {

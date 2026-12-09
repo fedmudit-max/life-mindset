@@ -77,12 +77,6 @@ h1 {
   margin-bottom: 22px;
 }
 
-.sub {
-  color: var(--mute);
-  margin: 0;
-  max-width: 52ch;
-}
-
 nav {
   position: fixed;
   left: 0;
@@ -135,12 +129,6 @@ input:focus-visible {
 
 .card h2 {
   font: 700 21px / 1.2 "Bricolage Grotesque", sans-serif;
-  margin: 0 0 2px;
-}
-
-.card .hint {
-  color: var(--mute);
-  font-size: 14px;
   margin: 0 0 12px;
 }
 
@@ -190,13 +178,6 @@ li input[type="checkbox"] {
 
 .x:hover {
   color: var(--no);
-}
-
-.empty {
-  color: var(--mute);
-  font-style: italic;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
 }
 
 form.add {
