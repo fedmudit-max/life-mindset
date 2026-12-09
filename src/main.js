@@ -1,4 +1,3 @@
-import "./style.css";
 import { STORAGE_KEY, THEME_KEY, TABS } from "./lists.js";
 
 const state = {
