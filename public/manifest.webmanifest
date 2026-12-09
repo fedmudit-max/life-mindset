@@ -2,14 +2,15 @@
   "name": "My Life Mindset",
   "short_name": "Mindset",
   "description": "A personal life mindset journal that stays on this device.",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/life-mindset/",
+  "start_url": "/life-mindset/",
+  "scope": "/life-mindset/",
   "display": "standalone",
   "background_color": "#eef1ee",
   "theme_color": "#eef1ee",
   "icons": [
     {
-      "src": "favicon.svg",
+      "src": "/life-mindset/public/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
